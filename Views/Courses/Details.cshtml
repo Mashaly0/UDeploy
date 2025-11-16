@@ -1,0 +1,42 @@
+﻿@model University.Models.Course
+
+@{
+    ViewData["Title"] = "تفاصيل الكورس";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>📘 تفاصيل الكورس</h3>
+        </div>
+        <div class="card-body">
+            <dl class="row fs-5">
+                <dt class="col-sm-3">رقم الكورس:</dt>
+                <dd class="col-sm-9">@Model.Id</dd>
+
+                <dt class="col-sm-3">اسم الكورس:</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">حالة التوفر:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.IsAvailable)
+                    {
+                        <span class="badge bg-success px-3 py-2">✅ متاح</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger px-3 py-2">❌ غير متاح</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer text-center">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                ✏️ تعديل
+            </a>
+            <a asp-action="GetCourses" class="btn btn-secondary">
+                ⬅️ العودة للقائمة
+            </a>
+        </div>
+    </div>
+</div>

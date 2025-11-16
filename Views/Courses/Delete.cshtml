@@ -1,0 +1,43 @@
+﻿@model University.Models.Course
+
+@{
+    ViewData["Title"] = "حذف الكورس";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-danger text-white text-center">
+            <h3>🗑 حذف الكورس</h3>
+        </div>
+
+        <div class="card-body">
+            <h5 class="text-center mb-4">هل أنت متأكد أنك تريد حذف هذا الكورس؟</h5>
+
+            <dl class="row fs-5">
+                <dt class="col-sm-3 fw-bold">رقم الكورس:</dt>
+                <dd class="col-sm-9">@Model.Id</dd>
+
+                <dt class="col-sm-3 fw-bold">اسم الكورس:</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3 fw-bold">متاح؟</dt>
+                <dd class="col-sm-9">
+                    @if (Model.IsAvailable)
+                    {
+                        <span class="badge bg-success">✅ متاح</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">❌ غير متاح</span>
+                    }
+                </dd>
+            </dl>
+
+            <form asp-action="Delete" method="post" class="text-center mt-4">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger px-4">🗑 حذف</button>
+                <a asp-action="GetCourses" class="btn btn-secondary px-4">⬅️ إلغاء</a>
+            </form>
+        </div>
+    </div>
+</div>
